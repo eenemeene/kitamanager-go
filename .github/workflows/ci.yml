@@ -8,6 +8,8 @@ on:
 
 env:
   GO_VERSION: '1.27.4'
+  # Keep in step with .github/workflows/website.yml, which builds the same site.
+  HUGO_VERSION: '0.171.0'
   # The floor the API suites must clear. Measured coverage is 70.6% and has
   # been for every run sampled, because Go coverage is deterministic for
   # identical code — there is no noise band to leave room for.
@@ -879,6 +881,13 @@ jobs:
       - uses: peaceiris/actions-hugo@v3
         with:
           extended: true
+          # Explicit, and the same version website.yml installs. Left out, this
+          # action resolves "latest" at run time, so a Hugo release reds every
+          # open pull request on a repository nobody touched — which is exactly
+          # what 0.171.0 did on 2026-11-30 by removing .Site.Data and
+          # .Site.Languages. A version bump belongs in a commit that can be
+          # reviewed and reverted, not in whatever shipped overnight.
+          hugo-version: ${{ env.HUGO_VERSION }}
 
       - name: Build website
         run: cd website && hugo --minify

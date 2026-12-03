@@ -10,7 +10,7 @@ enableGitInfo: true
 
 languages:
   en:
-    languageName: English
+    label: English
     weight: 1
     contentDir: content/en
     params:
@@ -31,7 +31,7 @@ languages:
           weight: 3
 
   de:
-    languageName: Deutsch
+    label: Deutsch
     weight: 2
     contentDir: content/de
     params:
